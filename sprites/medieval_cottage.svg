@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="260" viewBox="0 0 320 260">
+<defs>
+<linearGradient id="roof" x2="0" y2="1"><stop stop-color="#66503a"/><stop offset=".5" stop-color="#3e3026"/><stop offset="1" stop-color="#211d19"/></linearGradient>
+<linearGradient id="wall" x2="0" y2="1"><stop stop-color="#a18a68"/><stop offset="1" stop-color="#5e4c37"/></linearGradient>
+<linearGradient id="wood" x2="0" y2="1"><stop stop-color="#765335"/><stop offset="1" stop-color="#38271c"/></linearGradient>
+</defs>
+<ellipse cx="161" cy="229" rx="125" ry="19" fill="#090b09" opacity=".42"/>
+<path d="M43 106 L160 43 L278 106 L278 194 L160 244 L43 194Z" fill="#27221b" stroke="#17130f" stroke-width="6"/>
+<path d="M43 106 L160 43 L160 215 L43 194Z" fill="url(#wall)" stroke="#33271d" stroke-width="4"/>
+<path d="M160 43 L278 106 L278 194 L160 215Z" fill="#806b4e" stroke="#33271d" stroke-width="4"/>
+<path d="M26 105 L160 20 L294 105 L273 117 L160 54 L47 117Z" fill="url(#roof)" stroke="#201914" stroke-width="5"/>
+<path d="M38 105 L160 35 L280 105" fill="none" stroke="#9b7951" stroke-width="5" opacity=".55"/>
+<path d="M47 116 L47 130 L160 70 L273 130 L273 116 L160 55Z" fill="#4a3828"/>
+<path d="M83 122 L117 103 L117 148 L83 165Z" fill="#24201a" stroke="#3b2b1d" stroke-width="5"/>
+<path d="M90 126 L110 115 L110 144 L90 154Z" fill="#bd9554"/>
+<path d="M181 111 L218 131 L218 166 L181 147Z" fill="#24201a" stroke="#3b2b1d" stroke-width="5"/>
+<path d="M187 116 L211 130 L211 157 L187 144Z" fill="#c39b59"/>
+<path d="M135 156 L178 173 L178 231 L135 214Z" fill="url(#wood)" stroke="#241a13" stroke-width="5"/>
+<path d="M142 162 L171 174 L171 220 L142 209Z" fill="#513721"/>
+<path d="M163 188 L169 190" stroke="#c19a59" stroke-width="4"/>
+<path d="M52 184 L160 225 L160 238 L52 198Z" fill="#4a3929"/>
+<path d="M160 225 L270 184 L270 198 L160 238Z" fill="#33281e"/>
+<path d="M60 108 L60 193 M73 101 L73 198 M251 101 L251 190" stroke="#4d3926" stroke-width="5" opacity=".85"/>
+<path d="M42 105 L160 44 L278 105" fill="none" stroke="#b08b5a" stroke-width="3" opacity=".45"/>
+<path d="M160 46 L160 214" stroke="#493724" stroke-width="4" opacity=".6"/>
+</svg>
