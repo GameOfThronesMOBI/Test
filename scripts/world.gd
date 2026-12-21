@@ -13,6 +13,7 @@ func _ready() -> void:
 	_build_player()
 	_build_camera()
 	_build_world_collisions()
+	_build_visual_assets()
 	queue_redraw()
 
 func _build_player() -> void:
@@ -63,19 +64,30 @@ func _draw() -> void:
 	_draw_fence_line(_iso(-6,6), _iso(-2,6), 0)
 	_draw_fence_line(_iso(2,6), _iso(6,6), 0)
 	_draw_gate(_iso(0,6))
-	# Дома и хозяйственные постройки внутри поселения.
-	_draw_house(_iso(-3,-2), Vector2(82,54), Color(0.36,0.25,0.17))
-	_draw_house(_iso(2,-3), Vector2(92,60), Color(0.31,0.22,0.16))
-	_draw_house(_iso(-2,2), Vector2(70,48), Color(0.39,0.29,0.19))
-	_draw_house(_iso(3,2), Vector2(66,46), Color(0.33,0.25,0.18))
-	# Башни у углов частокола.
-	_draw_tower(_iso(-6,-6))
-	_draw_tower(_iso(6,-6))
-	_draw_tower(_iso(-6,6))
-	_draw_tower(_iso(6,6))
-	# Несколько деревьев снаружи укреплений.
+
+
+
+func _build_visual_assets() -> void:
+	# Здания и деревья — отдельные текстурированные спрайты, а не геометрические заглушки.
+	_add_art_sprite("res://assets/sprites/medieval_cottage.svg", _iso(-3.0, -2.0) + Vector2(0, -34), Vector2(0.78, 0.78), 4)
+	_add_art_sprite("res://assets/sprites/medieval_cottage.svg", _iso(2.0, -3.0) + Vector2(0, -38), Vector2(0.84, 0.84), 5)
+	_add_art_sprite("res://assets/sprites/medieval_cottage.svg", _iso(-2.0, 2.0) + Vector2(0, -27), Vector2(0.62, 0.62), 7)
+	_add_art_sprite("res://assets/sprites/medieval_cottage.svg", _iso(3.0, 2.0) + Vector2(0, -25), Vector2(0.58, 0.58), 8)
+	_add_art_sprite("res://assets/sprites/watchtower.svg", _iso(-6.0, -6.0) + Vector2(0, -42), Vector2(0.55, 0.55), 3)
+	_add_art_sprite("res://assets/sprites/watchtower.svg", _iso(6.0, -6.0) + Vector2(0, -42), Vector2(0.55, 0.55), 3)
+	_add_art_sprite("res://assets/sprites/watchtower.svg", _iso(-6.0, 6.0) + Vector2(0, -42), Vector2(0.55, 0.55), 15)
+	_add_art_sprite("res://assets/sprites/watchtower.svg", _iso(6.0, 6.0) + Vector2(0, -42), Vector2(0.55, 0.55), 15)
 	for tree_pos in [Vector2(-1050,-500), Vector2(-900,520), Vector2(1120,-300), Vector2(950,620), Vector2(-1250,150)]:
-		_draw_tree(tree_pos)
+		_add_art_sprite("res://assets/sprites/oak_tree.svg", tree_pos, Vector2(0.72, 0.72), 2)
+
+func _add_art_sprite(path: String, world_pos: Vector2, sprite_scale: Vector2, order: int) -> void:
+	var sprite := Sprite2D.new()
+	sprite.texture = load(path)
+	sprite.position = world_pos
+	sprite.scale = sprite_scale
+	sprite.z_index = order
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	add_child(sprite)
 
 func _draw_fence_line(a: Vector2, b: Vector2, _axis: int) -> void:
 	draw_line(a + Vector2(0, -12), b + Vector2(0, -12), Color(0.18,0.12,0.08), 15.0)
