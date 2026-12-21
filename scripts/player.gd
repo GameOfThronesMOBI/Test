@@ -10,6 +10,7 @@ var move_input := Vector2.ZERO
 var facing := Vector2.DOWN
 var walk_phase := 0.0
 var character_sprite: Sprite2D
+var working := false
 
 const CLOAK := Color(0.20, 0.25, 0.24)
 const CLOAK_LIGHT := Color(0.31, 0.36, 0.33)
@@ -32,6 +33,8 @@ func _ready() -> void:
 	add_child(character_sprite)
 
 func _physics_process(delta: float) -> void:
+	if Input.is_action_just_pressed("ui_accept"):
+		working = not working
 	var keyboard := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	var direction := keyboard if keyboard.length() > 0.1 else move_input
 	velocity = direction * move_speed
@@ -41,7 +44,12 @@ func _physics_process(delta: float) -> void:
 	else:
 		walk_phase = 0.0
 	move_and_slide()
+	if direction.length() > 0.08:
+		working = false
 	if character_sprite:
+		var desired_texture: Texture2D = load("res://assets/sprites/peasant_hoe.svg") if working else load("res://assets/sprites/peasant_idle.svg")
+		if character_sprite.texture.resource_path != desired_texture.resource_path:
+			character_sprite.texture = desired_texture
 		character_sprite.position.y = -43.0 + (absf(sin(walk_phase)) * 2.0 if direction.length() > 0.08 else 0.0)
 		character_sprite.rotation = clampf(direction.x * 0.035, -0.035, 0.035) if direction.length() > 0.08 else 0.0
 	queue_redraw()
@@ -49,7 +57,10 @@ func _physics_process(delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	var viewport_width := get_viewport_rect().size.x
 	if event is InputEventScreenTouch:
-		if event.pressed and event.position.x < viewport_width * 0.55 and active_touch == -1:
+		if event.pressed and event.position.x >= viewport_width * 0.55:
+			working = not working
+			queue_redraw()
+		elif event.pressed and event.position.x < viewport_width * 0.55 and active_touch == -1:
 			active_touch = event.index
 			touch_origin = event.position
 			touch_position = event.position
