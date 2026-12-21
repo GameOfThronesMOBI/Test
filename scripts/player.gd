@@ -9,6 +9,7 @@ var active_touch := -1
 var move_input := Vector2.ZERO
 var facing := Vector2.DOWN
 var walk_phase := 0.0
+var character_sprite: Sprite2D
 
 const CLOAK := Color(0.20, 0.25, 0.24)
 const CLOAK_LIGHT := Color(0.31, 0.36, 0.33)
@@ -22,6 +23,13 @@ func _ready() -> void:
 	shape.radius = 13.0
 	collision.shape = shape
 	add_child(collision)
+	character_sprite = Sprite2D.new()
+	character_sprite.name = "PeasantArtwork"
+	character_sprite.texture = load("res://assets/sprites/peasant_idle.svg")
+	character_sprite.position = Vector2(0, -43)
+	character_sprite.scale = Vector2(0.78, 0.78)
+	character_sprite.z_index = 1
+	add_child(character_sprite)
 
 func _physics_process(delta: float) -> void:
 	var keyboard := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
@@ -33,6 +41,9 @@ func _physics_process(delta: float) -> void:
 	else:
 		walk_phase = 0.0
 	move_and_slide()
+	if character_sprite:
+		character_sprite.position.y = -43.0 + (absf(sin(walk_phase)) * 2.0 if direction.length() > 0.08 else 0.0)
+		character_sprite.rotation = clampf(direction.x * 0.035, -0.035, 0.035) if direction.length() > 0.08 else 0.0
 	queue_redraw()
 
 func _input(event: InputEvent) -> void:
@@ -56,55 +67,6 @@ func _update_touch_vector() -> void:
 	move_input = ((touch_position - touch_origin) / joystick_radius).limit_length(1.0)
 
 func _draw() -> void:
-	var moving := velocity.length() > 5.0
-	var bob := absf(sin(walk_phase)) * 2.2 if moving else 0.0
-	var leg_swing := sin(walk_phase) * 4.0 if moving else 0.0
-
-	# Тень и ноги
-	_draw_ellipse(Vector2(0, 13), Vector2(18, 7), Color(0.025, 0.025, 0.02, 0.58))
-	draw_line(Vector2(-5, 5-bob), Vector2(-7-leg_swing, 14), LEATHER.darkened(0.2), 5.0)
-	draw_line(Vector2(5, 5-bob), Vector2(7+leg_swing, 14), LEATHER.darkened(0.2), 5.0)
-	draw_line(Vector2(-7-leg_swing, 13), Vector2(-10-leg_swing, 16), Color(0.12,0.10,0.08), 5.0)
-	draw_line(Vector2(7+leg_swing, 13), Vector2(10+leg_swing, 16), Color(0.12,0.10,0.08), 5.0)
-
-	# Плащ с объёмными складками
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(-9,-10-bob), Vector2(9,-10-bob), Vector2(14,10),
-		Vector2(7,17), Vector2(-8,17), Vector2(-14,9)
-	]), CLOAK.darkened(0.25))
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(-8,-10-bob), Vector2(7,-10-bob), Vector2(10,8),
-		Vector2(5,14), Vector2(-7,14), Vector2(-11,7)
-	]), CLOAK)
-	draw_line(Vector2(-6,-4-bob), Vector2(-8,10), CLOAK_LIGHT, 2.0)
-	draw_line(Vector2(5,-3-bob), Vector2(8,9), Color(0.12,0.17,0.16), 2.0)
-
-	# Ремень, пряжка и сумка
-	draw_line(Vector2(-8,2-bob), Vector2(8,4-bob), LEATHER, 3.0)
-	draw_rect(Rect2(Vector2(-2,1-bob), Vector2(5,5)), Color(0.69,0.53,0.29))
-	draw_rect(Rect2(Vector2(9,1-bob), Vector2(6,9)), LEATHER.darkened(0.1))
-	draw_line(Vector2(10,2-bob), Vector2(14,2-bob), Color(0.53,0.37,0.22), 1.0)
-
-	# Руки и перчатки
-	draw_line(Vector2(-9,-6-bob), Vector2(-13,3-bob), CLOAK_LIGHT, 5.0)
-	draw_line(Vector2(9,-6-bob), Vector2(13,3-bob), CLOAK_LIGHT, 5.0)
-	draw_circle(Vector2(-13,4-bob), 3.0, LEATHER)
-	draw_circle(Vector2(13,4-bob), 3.0, LEATHER)
-
-	# Голова, капюшон и лицо
-	draw_circle(Vector2(0,-15-bob), 9.0, Color(0.10,0.12,0.11))
-	draw_circle(Vector2(0,-15-bob), 6.5, SKIN)
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(-8,-17-bob), Vector2(-5,-25-bob), Vector2(3,-27-bob),
-		Vector2(9,-20-bob), Vector2(7,-16-bob), Vector2(-7,-16-bob)
-	]), CLOAK_LIGHT)
-	draw_line(Vector2(-5,-17-bob), Vector2(5,-17-bob), Color(0.12,0.13,0.12), 2.0)
-	draw_circle(Vector2(2,-14-bob), 1.0, Color(0.12,0.10,0.08))
-
-	# Небольшой ворот и застёжка
-	draw_line(Vector2(-5,-9-bob), Vector2(0,-4-bob), Color(0.55,0.43,0.29), 2.0)
-	draw_circle(Vector2(1,-5-bob), 1.5, Color(0.78,0.62,0.34))
-
 	_draw_joystick()
 
 func _draw_joystick() -> void:
