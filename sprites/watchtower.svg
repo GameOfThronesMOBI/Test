@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="280" viewBox="0 0 240 280">
+<defs><linearGradient id="timber" x2="1" y2="1"><stop stop-color="#8b6742"/><stop offset=".5" stop-color="#573c27"/><stop offset="1" stop-color="#2c2119"/></linearGradient><linearGradient id="roof" x2="0" y2="1"><stop stop-color="#514333"/><stop offset="1" stop-color="#211d18"/></linearGradient></defs>
+<ellipse cx="120" cy="252" rx="90" ry="16" fill="#080a08" opacity=".45"/>
+<path d="M45 103 L120 66 L195 103 L195 234 L120 264 L45 234Z" fill="#32251a" stroke="#1a1510" stroke-width="6"/>
+<path d="M45 103 L120 66 L120 235 L45 234Z" fill="url(#timber)"/>
+<path d="M120 66 L195 103 L195 234 L120 235Z" fill="#67482e"/>
+<path d="M30 103 L120 48 L210 103 L196 116 L120 71 L44 116Z" fill="url(#roof)" stroke="#1c1712" stroke-width="5"/>
+<path d="M38 104 L120 55 L202 104" fill="none" stroke="#a17b4e" stroke-width="4"/>
+<path d="M68 120 L95 107 L95 142 L68 155Z" fill="#191915" stroke="#241b14" stroke-width="4"/>
+<path d="M145 111 L172 124 L172 159 L145 146Z" fill="#191915" stroke="#241b14" stroke-width="4"/>
+<path d="M102 156 L139 171 L139 237 L102 222Z" fill="#34251a" stroke="#21170f" stroke-width="5"/>
+<path d="M111 164 L130 172 L130 226 L111 218Z" fill="#1b1712"/>
+<path d="M120 188 L127 191" stroke="#c5a16a" stroke-width="4"/>
+<path d="M43 225 L120 250 L197 225" fill="none" stroke="#a17b4e" stroke-width="6"/>
+<path d="M52 102 L52 231 M67 94 L67 237 M181 94 L181 237" stroke="#302217" stroke-width="7"/>
+<path d="M72 85 L72 55 L83 55 L83 91 M105 65 L105 39 L116 39 L116 62 M137 64 L137 40 L148 40 L148 70 M169 85 L169 56 L180 56 L180 95" fill="#725033" stroke="#2b2017" stroke-width="3"/>
+</svg>
