@@ -16,6 +16,8 @@ const CLOAK := Color(0.20, 0.25, 0.24)
 const CLOAK_LIGHT := Color(0.31, 0.36, 0.33)
 const LEATHER := Color(0.31, 0.20, 0.12)
 const SKIN := Color(0.66, 0.52, 0.39)
+const PEASANT_IDLE: Texture2D = preload("res://assets/sprites/peasant_idle.svg")
+const PEASANT_HOE: Texture2D = preload("res://assets/sprites/peasant_hoe.svg")
 
 func _ready() -> void:
 	z_index = 20
@@ -26,7 +28,7 @@ func _ready() -> void:
 	add_child(collision)
 	character_sprite = Sprite2D.new()
 	character_sprite.name = "PeasantArtwork"
-	character_sprite.texture = load("res://assets/sprites/peasant_idle.svg")
+	character_sprite.texture = PEASANT_IDLE
 	character_sprite.position = Vector2(0, -43)
 	character_sprite.scale = Vector2(0.78, 0.78)
 	character_sprite.z_index = 1
@@ -47,7 +49,7 @@ func _physics_process(delta: float) -> void:
 	if direction.length() > 0.08:
 		working = false
 	if character_sprite:
-		var desired_texture: Texture2D = load("res://assets/sprites/peasant_hoe.svg") if working else load("res://assets/sprites/peasant_idle.svg")
+		var desired_texture: Texture2D = PEASANT_HOE if working else PEASANT_IDLE
 		if character_sprite.texture.resource_path != desired_texture.resource_path:
 			character_sprite.texture = desired_texture
 		character_sprite.position.y = -43.0 + (absf(sin(walk_phase)) * 2.0 if direction.length() > 0.08 else 0.0)
