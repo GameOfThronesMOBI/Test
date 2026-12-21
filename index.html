@@ -93,8 +93,19 @@ function render(t){
  input.x=sx;input.y=sy;
  // screen-space joystick direction converted into isometric world axes
  const wx=(sx+sy)*.72,wy=(sy-sx)*.72;
- if(len>.05){player.x+=wx*dt*3.0;player.y+=wy*dt*3.0;working=false;mode.textContent='Крестьянин · в пути'}
- else mode.textContent=working?'Крестьянин · работает':'Крестьянин · отдыхает';
+ if(len>.05){
+  let nx=player.x+wx*dt*3.0,ny=player.y+wy*dt*3.0;
+  // Wooden palisade blocks passage; the southern gate remains open.
+  const blocked =
+   (player.x<6&&nx>=6&&ny>-6&&ny<6)||(player.x>-6&&nx<=-6&&ny>-6&&ny<6)||
+   (player.y>-6&&ny<=-6&&nx>-6&&nx<6)||
+   (player.y<6&&ny>=6&&(nx<-2||nx>2))||
+   (player.x>6&&nx<=6&&ny>-6&&ny<6)||(player.x<-6&&nx>=-6&&ny>-6&&ny<6)||
+   (player.y<-6&&ny>=-6&&nx>-6&&nx<6)||
+   (player.y>6&&ny<=6&&(nx<-2||nx>2));
+  if(!blocked){player.x=nx;player.y=ny}
+  working=false;mode.textContent='Крестьянин · в пути'
+ } else mode.textContent=working?'Крестьянин · работает':'Крестьянин · отдыхает';
  const target=iso(player.x,player.y);camera.x+=(target.x-camera.x)*Math.min(1,dt*5);camera.y+=(target.y-camera.y)*Math.min(1,dt*5);
  ctx.clearRect(0,0,innerWidth,innerHeight);
  const bg=ctx.createLinearGradient(0,0,0,innerHeight);bg.addColorStop(0,'#263326');bg.addColorStop(1,'#172018');ctx.fillStyle=bg;ctx.fillRect(0,0,innerWidth,innerHeight);
