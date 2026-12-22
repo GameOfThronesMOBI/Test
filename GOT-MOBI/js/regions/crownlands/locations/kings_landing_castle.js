@@ -177,7 +177,7 @@ window.updateActions = function() {
                 if (action.id === 'castle_map') { openCastleMap(); return; }
                 if (action.id === 'leave_castle') {
                     g.location.place = 'Ворота Красного замка';
-                    g.location.location = 'Королевская Гавань';
+                    g.location.location = 'Пепельная Гавань';
                     setMessage('🚪 Вы вышли в город.');
                     updateMenu(); updateStory(); updateActions(); saveData();
                     return;
