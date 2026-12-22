@@ -20,8 +20,8 @@ var HOUSES = {
         motto: 'Наша сталь остра.', color: '#e91e63'
     },
     karstark: {
-        id: 'karstark', name: 'Карстарки', sigil: '⭐', region: 'north', type: 'independent',
-        castle: 'Кархолд', castleId: 'karhold', liege: null,
+        id: 'karstark', name: 'Дом Серебряной Звезды', sigil: '⭐', region: 'north', type: 'independent',
+        castle: 'Серебряный Холм', castleId: 'karhold', liege: null,
         motto: 'Зимнее солнце', color: '#ff8f00'
     },
     mormont: {
