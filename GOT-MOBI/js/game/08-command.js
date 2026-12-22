@@ -1269,22 +1269,33 @@ function getOwnUnitsInZone(zoneId, houseId) {
     var isCastle = zone && (zone.type==='castle'||zone.type==='castle_gate');
 
     ['infantry','cavalry','siege'].forEach(function(cat) {
-        if (garrison[cat]) garrison[cat].forEach(function(u) {
-            if (u.location===zoneId||(isCastle&&u.location==='castle')) allUnits.push({unit:u,category:cat});
+        if (Array.isArray(garrison[cat])) garrison[cat].forEach(function(u) {
+            if (u && (u.location===zoneId||(isCastle&&u.location==='castle'))) allUnits.push({unit:u,category:cat});
         });
     });
 
-    var squads = window.getSquads(houseId);
+    // Старые сохранения могут не содержать новые массивы отрядов.
+    var squads = window.getSquads(houseId) || {};
     for (var cmdName in squads) {
         var squad = squads[cmdName];
+        if (!squad) continue;
+        if (!Array.isArray(squad.units)) squad.units = [];
+        if (!squad.captains || typeof squad.captains !== 'object') squad.captains = {};
         var squadLoc = squad.location || 'castle';
         var matches = (squadLoc === zoneId) || (isCastle && squadLoc === 'castle');
         if (matches) {
-            squad.units.forEach(function(u) { allUnits.push({unit:u,category:'infantry',squadUnit:true}); });
+            squad.units.forEach(function(u) { if (u) allUnits.push({unit:u,category:'infantry',squadUnit:true}); });
             for (var capName in squad.captains) {
-                squad.captains[capName].units.forEach(function(u) { allUnits.push({unit:u,category:'infantry',squadUnit:true}); });
-                for (var sgtName in squad.captains[capName].sergeants) {
-                    squad.captains[capName].sergeants[sgtName].units.forEach(function(u) { allUnits.push({unit:u,category:'infantry',squadUnit:true}); });
+                var cap = squad.captains[capName];
+                if (!cap) continue;
+                if (!Array.isArray(cap.units)) cap.units = [];
+                if (!cap.sergeants || typeof cap.sergeants !== 'object') cap.sergeants = {};
+                cap.units.forEach(function(u) { if (u) allUnits.push({unit:u,category:'infantry',squadUnit:true}); });
+                for (var sgtName in cap.sergeants) {
+                    var sgt = cap.sergeants[sgtName];
+                    if (!sgt) continue;
+                    if (!Array.isArray(sgt.units)) sgt.units = [];
+                    sgt.units.forEach(function(u) { if (u) allUnits.push({unit:u,category:'infantry',squadUnit:true}); });
                 }
             }
         }
@@ -1371,6 +1382,10 @@ function showOwnUnitsModal(zoneId, zoneName, ownUnits, houseId, enemyScouts) {
     h += '<p style="color:#6a5a48;">Выберите отряд или войска для отправки</p></div>';
 
     var user = users[currentUser];
+    if (!user || !user.game) {
+        setMessage('Не удалось открыть войска: данные игрока не найдены.');
+        return;
+    }
     var myRank = user.game.houseRank;
     var isHighCommand = myRank && ['lord','heir','war_master'].indexOf(myRank) !== -1;
 
@@ -1399,7 +1414,20 @@ function showOwnUnitsModal(zoneId, zoneName, ownUnits, houseId, enemyScouts) {
         ownUnits.commanders.forEach(function(cmd) {
             var squads = window.getSquads(houseId);
             var squad = squads[cmd.name];
-            var totalUnits = cmd.units.length;
+            if (squad) {
+                if (!Array.isArray(squad.units)) squad.units = [];
+                if (!squad.captains || typeof squad.captains !== 'object') squad.captains = {};
+                for (var fixCapName in squad.captains) {
+                    var fixCap = squad.captains[fixCapName];
+                    if (!fixCap) continue;
+                    if (!Array.isArray(fixCap.units)) fixCap.units = [];
+                    if (!fixCap.sergeants || typeof fixCap.sergeants !== 'object') fixCap.sergeants = {};
+                    for (var fixSgtName in fixCap.sergeants) {
+                        if (fixCap.sergeants[fixSgtName] && !Array.isArray(fixCap.sergeants[fixSgtName].units)) fixCap.sergeants[fixSgtName].units = [];
+                    }
+                }
+            }
+            var totalUnits = Array.isArray(cmd.units) ? cmd.units.length : 0;
             var isSquad = cmd.isSquad;
             var icon = isSquad ? '👑' : '⭐';
 
