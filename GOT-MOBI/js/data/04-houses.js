@@ -11,7 +11,7 @@ var HOUSES = {
     // ============================================================
     stark: {
         id: 'stark', name: 'Дом Воронов', sigil: '🐺', region: 'north', type: 'independent',
-        castle: 'Северные Пределыоград', castleId: 'winterfell', liege: null,
+        castle: 'Североград', castleId: 'winterfell', liege: null,
         motto: 'Зима близко.', color: '#b0bec5'
     },
     bolton: {
