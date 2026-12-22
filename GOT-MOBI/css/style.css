@@ -1,0 +1,424 @@
+/* ============================================================
+   ПЕРЕМЕННЫЕ (Твоя оригинальная палитра)
+   ============================================================ */
+:root {
+    --bg-dark: #0d0a08;
+    --bg-app: #1f1712;
+    --bg-panel: #120e0b;
+    --bg-btn: #2a201a;
+    --bg-btn-primary: #3d2e20;
+    --bg-btn-danger: #2a1a12;
+    --border-base: #3d3026;
+    --border-light: #2a201a;
+    --border-dark: #1a1410;
+    --text-primary: #c9b694;
+    --text-secondary: #b8a890;
+    --text-muted: #6a5a48;
+    --text-label: #a08d78;
+    --accent-hover: #8a7a5a;
+    --color-error-bg: #2a1210;
+    --color-error-border: #4a2a20;
+    --color-error-text: #c96a5a;
+    --color-success-bg: #122a1a;
+    --color-success-border: #2a4a2a;
+    --color-success-text: #7ac98a;
+}
+
+/* ============================================================
+   БАЗОВЫЕ НАСТРОЙКИ И АНИМАЦИИ
+   ============================================================ */
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    -webkit-tap-highlight-color: transparent; 
+}
+
+html { scroll-behavior: smooth; }
+
+body { 
+    background: var(--bg-dark);
+    /* Едва заметный градиент для "живого" фона */
+    background: linear-gradient(135deg, #0d0a08 0%, #15100c 100%);
+    font-family: 'Georgia', serif; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    min-height: 100vh; 
+    padding: 10px; 
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse-soft { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+
+/* ============================================================
+   ОСНОВНОЙ КОНТЕЙНЕР
+   ============================================================ */
+#app { 
+    max-width: 500px; 
+    width: 100%; 
+    background: var(--bg-app); 
+    border: 1px solid var(--border-base); 
+    border-radius: 20px; 
+    padding: 16px 14px; 
+    /* Более глубокая и кинематографичная тень */
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(201, 182, 148, 0.05); 
+    margin: 10px; 
+    animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ============================================================
+   ХЕДЕР И ТЕКСТ
+   ============================================================ */
+.header { 
+    text-align: center; 
+    border-bottom: 1px solid var(--border-base); 
+    padding-bottom: 10px; 
+    margin-bottom: 12px; 
+}
+.header h1 { 
+    color: var(--text-primary); 
+    font-size: 20px; 
+    font-weight: 400; 
+    letter-spacing: 4px; 
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+.header h2 { 
+    color: var(--text-muted); 
+    font-size: 11px; 
+    font-weight: 400; 
+    letter-spacing: 6px; 
+}
+.page-title { 
+    color: var(--text-primary); 
+    text-align: center; 
+    font-size: 17px; 
+    margin-bottom: 14px; 
+}
+
+/* ============================================================
+   ФОРМЫ И ПОЛЯ ВВОДА
+   ============================================================ */
+.form-group { margin-bottom: 12px; }
+label { 
+    display: block; 
+    color: var(--text-label); 
+    font-size: 13px; 
+    margin-bottom: 4px; 
+}
+input, select { 
+    width: 100%; 
+    padding: 12px 14px; 
+    background: var(--bg-panel); 
+    border: 1px solid var(--border-base); 
+    border-radius: 10px; 
+    color: var(--text-primary); 
+    font-size: 15px; 
+    font-family: 'Georgia', serif; 
+    transition: all 0.3s ease;
+}
+input:focus, select:focus { 
+    outline: none; 
+    border-color: var(--accent-hover); 
+    /* Мягкое свечение при фокусе в тон игры */
+    box-shadow: 0 0 0 3px rgba(138, 122, 90, 0.15); 
+}
+select { 
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236a5a48' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e"); 
+    background-repeat: no-repeat; 
+    background-position: right 14px center; 
+    background-size: 18px; 
+}
+select option { background: var(--bg-app); color: var(--text-primary); }
+small { 
+    display: block; 
+    color: var(--text-muted); 
+    font-size: 11px; 
+    margin-top: 3px; 
+}
+
+/* ============================================================
+   КНОПКИ (СОВРЕМЕННЫЕ ЭФФЕКТЫ)
+   ============================================================ */
+.btn, .btn-game, .menu-btn, .tab-btn {
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn { 
+    width: 100%; 
+    padding: 12px 14px; 
+    border: 1px solid var(--border-base); 
+    border-radius: 10px; 
+    font-family: 'Georgia', serif; 
+    font-size: 14px; 
+    cursor: pointer; 
+    text-align: center; 
+    margin-top: 6px; 
+    background: var(--bg-btn); 
+    color: var(--text-primary); 
+}
+.btn:hover { 
+    transform: translateY(-2px); 
+    border-color: var(--accent-hover);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+.btn:active { 
+    background: var(--border-base); 
+    transform: translateY(0) scale(0.97); 
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.btn-primary { background: var(--bg-btn-primary); color: var(--text-primary); border-color: #5a4530; }
+.btn-primary:hover { background: #4a3825; }
+
+.btn-secondary { background: transparent; color: var(--text-muted); border-color: var(--border-light); }
+.btn-secondary:hover { color: var(--text-primary); border-color: var(--accent-hover); }
+
+.btn-danger { background: var(--bg-btn-danger); color: var(--text-muted); border-color: var(--border-light); }
+.btn-danger:hover { color: var(--color-error-text); border-color: var(--color-error-border); }
+
+.btn-small { display: inline-block; width: auto; padding: 4px 12px; margin: 0; font-size: 12px; }
+
+.btn-game { 
+    background: var(--bg-btn); 
+    border: 1px solid var(--border-base); 
+    color: var(--text-primary); 
+    padding: 11px 14px; 
+    border-radius: 10px; 
+    font-size: 14px; 
+    cursor: pointer; 
+    width: 100%; 
+    text-align: left; 
+    margin-top: 5px; 
+}
+.btn-game:hover:not(:disabled) { 
+    background: var(--border-base); 
+    transform: translateX(4px); /* Легкий сдвиг вправо при наведении */
+}
+.btn-game:active:not(:disabled) { transform: translateX(2px) scale(0.98); }
+.btn-game:disabled { opacity: 0.4; pointer-events: none; }
+
+.divider { 
+    text-align: center; 
+    color: var(--border-base); 
+    padding: 12px 0; 
+    font-size: 13px; 
+    letter-spacing: 3px; 
+}
+
+/* ============================================================
+   СООБЩЕНИЯ
+   ============================================================ */
+.msg-error { 
+    background: var(--color-error-bg); 
+    border: 1px solid var(--color-error-border); 
+    color: var(--color-error-text); 
+    padding: 10px 14px; 
+    border-radius: 10px; 
+    margin-bottom: 14px; 
+    text-align: center; 
+    font-size: 14px; 
+    animation: slideUp 0.3s ease;
+}
+.msg-success { 
+    background: var(--color-success-bg); 
+    border: 1px solid var(--color-success-border); 
+    color: var(--color-success-text); 
+    padding: 14px; 
+    border-radius: 10px; 
+    margin-bottom: 14px; 
+    text-align: center; 
+    font-size: 14px; 
+    line-height: 1.6; 
+    animation: slideUp 0.3s ease;
+}
+.hide { display: none !important; }
+
+/* ============================================================
+   ИГРОВОЕ МЕНЮ (HUD)
+   ============================================================ */
+#menu-bar { 
+    background: var(--bg-panel); 
+    border: 1px solid var(--border-light); 
+    border-radius: 12px; 
+    padding: 10px 12px; 
+    margin-bottom: 12px; 
+    font-size: 13px; 
+    line-height: 1.5; 
+    color: var(--text-secondary); 
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.3); /* Эффект углубленной панели */
+}
+.menu-top { display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-dark); padding-bottom: 4px; margin-bottom: 4px; }
+.menu-stats { display: flex; justify-content: space-between; flex-wrap: wrap; padding: 2px 0; }
+.menu-resources { display: flex; justify-content: space-between; padding: 2px 0; border-top: 1px solid var(--border-dark); margin-top: 4px; padding-top: 4px; }
+.menu-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border-dark); }
+
+.menu-btn { 
+    flex: 1; 
+    min-width: 55px; 
+    padding: 8px 4px; 
+    background: var(--bg-btn); 
+    border: 1px solid var(--border-base); 
+    border-radius: 8px; 
+    color: var(--text-primary); 
+    font-family: 'Georgia', serif; 
+    font-size: 14px; 
+    cursor: pointer; 
+    text-align: center; 
+}
+.menu-btn:hover { background: var(--border-base); transform: translateY(-2px); }
+.menu-btn:active { transform: translateY(0) scale(0.96); }
+
+/* ============================================================
+   БЛОК ИСТОРИИ (STORY BOX)
+   ============================================================ */
+.story-box { 
+    background: var(--bg-panel); 
+    border: 1px solid var(--border-light); 
+    border-radius: 12px; 
+    padding: 14px; 
+    margin-bottom: 12px; 
+    min-height: 100px; 
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.3);
+}
+.story-box h4 { color: var(--text-muted); font-size: 15px; font-weight: 400; margin-bottom: 6px; }
+.story-box p { color: var(--text-secondary); font-size: 14px; line-height: 1.7; white-space: pre-line; }
+.story-box .game-msg { 
+    color: var(--text-muted); 
+    font-style: italic; 
+    margin-top: 10px; 
+    padding-top: 8px; 
+    border-top: 1px solid var(--bg-app); 
+    font-size: 13px; 
+    min-height: 20px; 
+    animation: fadeIn 0.4s ease;
+}
+.action-group { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--bg-app); }
+.action-group p { color: var(--text-muted); font-size: 13px; margin-bottom: 6px; letter-spacing: 1px; }
+
+/* ============================================================
+   МОДАЛЬНЫЕ ОКНА (GLASSMORPHISM + АНИМАЦИИ)
+   ============================================================ */
+.modal-overlay { 
+    position: fixed; 
+    top: 0; left: 0; width: 100%; height: 100%; 
+    background: rgba(0, 0, 0, 0.85); 
+    /* Современное размытие фона */
+    backdrop-filter: blur(4px); 
+    -webkit-backdrop-filter: blur(4px);
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    z-index: 1000; 
+    padding: 10px; 
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.modal-overlay:not(.hide) { 
+    opacity: 1; 
+    visibility: visible; 
+}
+
+.modal-box { 
+    background: var(--bg-app); 
+    border: 1px solid var(--border-base); 
+    border-radius: 16px; 
+    padding: 20px 18px; 
+    max-width: 500px; 
+    width: 100%; 
+    max-height: 90vh; 
+    overflow-y: auto; 
+    transform: translateY(20px) scale(0.95);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+}
+.modal-overlay:not(.hide) .modal-box {
+    transform: translateY(0) scale(1);
+}
+
+.modal-box .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-base); padding-bottom: 10px; margin-bottom: 14px; }
+.modal-box .modal-header h3 { color: var(--text-primary); font-size: 18px; font-weight: 400; letter-spacing: 2px; }
+.modal-box .modal-header .close-btn { background: none; border: none; color: var(--text-muted); font-size: 24px; cursor: pointer; padding: 0 8px; transition: all 0.2s ease; }
+.modal-box .modal-header .close-btn:hover { color: var(--color-error-text); transform: scale(1.1); }
+
+.modal-section { margin-bottom: 14px; }
+.modal-section h4 { color: var(--text-muted); font-size: 14px; font-weight: 400; letter-spacing: 1px; border-bottom: 1px solid var(--border-light); padding-bottom: 4px; margin-bottom: 8px; }
+.modal-section .row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; font-size: 13px; color: var(--text-secondary); border-bottom: 1px solid var(--border-dark); gap: 8px; }
+.modal-section .row:last-child { border-bottom: none; }
+.modal-section .row .label { color: var(--text-label); flex: 1; }
+.modal-section .row .value { color: var(--text-primary); text-align: right; white-space: nowrap; }
+
+/* ============================================================
+   СТАТУСЫ И ВСПОМОГАТЕЛЬНЫЕ ЭЛЕМЕНТЫ
+   ============================================================ */
+.status-busy { 
+    color: var(--color-error-text); 
+    font-size: 13px; 
+    text-align: center; 
+    padding: 8px; 
+    background: rgba(42, 18, 16, 0.8); 
+    border: 1px solid var(--color-error-border);
+    border-radius: 8px; 
+    margin-bottom: 8px; 
+    animation: pulse-soft 2s infinite ease-in-out;
+}
+.status-busy.hide { display: none; }
+
+.footer { 
+    text-align: center; 
+    color: var(--border-base); 
+    font-size: 10px; 
+    margin-top: 14px; 
+    padding-top: 10px; 
+    border-top: 1px solid var(--bg-app); 
+    letter-spacing: 3px; 
+}
+
+.online-bar { 
+    background: var(--bg-panel); 
+    border: 1px solid var(--border-light); 
+    border-radius: 10px; 
+    padding: 8px 12px; 
+    margin-bottom: 10px; 
+    font-size: 12px; 
+    color: var(--text-label); 
+    display: flex; 
+    justify-content: space-between; 
+    flex-wrap: wrap; 
+    transition: all 0.2s ease;
+}
+.online-bar:hover { border-color: var(--accent-hover); }
+.online-bar span { color: var(--text-primary); }
+.online-bar .online-click { cursor: pointer; color: var(--accent-hover); }
+
+/* ============================================================
+   ВКЛАДКИ И СЕТКИ
+   ============================================================ */
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
+.tab-btn { flex: 1; min-width: 50px; padding: 8px 6px; background: var(--bg-btn); border: 1px solid var(--border-base); border-radius: 8px; color: var(--text-primary); font-family: 'Georgia', serif; font-size: 11px; cursor: pointer; text-align: center; }
+.tab-btn.active { background: var(--bg-btn-primary); border-color: var(--accent-hover); }
+.tab-btn:hover:not(.active) { border-color: var(--accent-hover); }
+
+.stall-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+.stall-card { background: var(--bg-panel); border: 1px solid var(--border-light); border-radius: 10px; padding: 10px; text-align: center; cursor: pointer; transition: all 0.2s ease; }
+.stall-card:hover { border-color: var(--accent-hover); transform: translateY(-2px); }
+.stall-card:active { background: var(--bg-app); transform: translateY(0); }
+.stall-card .stall-number { color: var(--text-muted); font-size: 12px; }
+.stall-card .stall-status { font-size: 11px; margin-top: 4px; }
+.stall-card .stall-owner { color: var(--text-primary); font-size: 13px; }
+
+.badge-green { color: var(--color-success-text); }
+.badge-red { color: var(--color-error-text); }
+.badge-yellow { color: #ffd700; }
+
+/* ============================================================
+   КАСТОМНЫЙ СКРОЛЛБАР (В СТИЛЕ ИГРЫ)
+   ============================================================ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-panel); border-radius: 3px; }
+::-webkit-scrollbar-thumb { background: var(--border-base); border-radius: 3px; transition: background 0.2s; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-hover); }
