@@ -182,7 +182,7 @@ function showKingsLanding() {
     
     var html = '<div class="modal-section" style="border:2px solid #ffd700;border-radius:12px;padding:14px;background:#120e0b;">';
     html += '<div style="text-align:center;font-size:32px;margin-bottom:8px;">👑</div>';
-    html += '<h3 style="color:#ffd700;text-align:center;font-size:20px;">КОРОЛЕВСКАЯ ГАВАНЬ</h3>';
+    html += '<h3 style="color:#ffd700;text-align:center;font-size:20px;">ПЕПЕЛЬНАЯ ГАВАНЬ</h3>';
     html += '<p style="color:#ffd700;text-align:center;font-size:14px;">Железный Трон</p>';
     html += '<p style="color:#6a5a48;text-align:center;font-size:12px;">' + KINGS_LANDING.description + '</p>';
     html += '<p style="color:#6a5a48;text-align:center;font-size:12px;">💰 Налог на все регионы: устанавливается Короной (до 10%)</p>';
