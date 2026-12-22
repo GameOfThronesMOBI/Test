@@ -14,13 +14,13 @@ const QUALITIES = {
 };
 
 const NATIONALITIES = {
-    'Северные земли': { strength:10, cunning:0, defense:5, diplomacy:0 },
-    'Речные земли': { strength:0, cunning:10, defense:0, diplomacy:5 },
-    'Долина': { strength:0, cunning:0, defense:10, diplomacy:5 },
-    'Западные земли': { strength:0, cunning:5, defense:0, diplomacy:10 },
-    'Простор': { strength:0, cunning:0, defense:0, diplomacy:10 },
-    'Штормовые земли': { strength:10, cunning:5, defense:0, diplomacy:0 },
-    'Дорн': { strength:0, cunning:10, defense:5, diplomacy:0 }
+    'Северные Пределыные земли': { strength:10, cunning:0, defense:5, diplomacy:0 },
+    'Речные Княжества': { strength:0, cunning:10, defense:0, diplomacy:5 },
+    'Горная Корона': { strength:0, cunning:0, defense:10, diplomacy:5 },
+    'Западные Кряги': { strength:0, cunning:5, defense:0, diplomacy:10 },
+    'Зелёные Марки': { strength:0, cunning:0, defense:0, diplomacy:10 },
+    'Штормовой Берег': { strength:10, cunning:5, defense:0, diplomacy:0 },
+    'Пепельные Пустоши': { strength:0, cunning:10, defense:5, diplomacy:0 }
 };
 
 const BUILDINGS = [
@@ -78,13 +78,13 @@ const HORSE_TYPES = {
 };
 
 const PORT_CITIES = {
-    'Королевская Гавань': { region: 'Королевские земли', price: 0, emoji: '🏰', description: 'Столица Семи Королевств.' },
-    'Винтерфелл': { region: 'Север', price: 100, emoji: '❄️', description: 'Цитадель Севера.' },
-    'Кастерли Рок': { region: 'Западные земли', price: 80, emoji: '🦁', description: 'Богатейший город Вестероса.' },
-    'Хайгарден': { region: 'Простор', price: 70, emoji: '🌹', description: 'Цветущий город на юге.' },
-    'Штормовой Предел': { region: 'Штормовые земли', price: 60, emoji: '🦌', description: 'Крепость Баратеонов.' },
-    'Солнечное Копьё': { region: 'Дорн', price: 90, emoji: '☀️', description: 'Столица Дорна.' },
-    'Орлиное Гнездо': { region: 'Долина', price: 110, emoji: '🦅', description: 'Неприступная крепость в горах.' },
-    'Риверран': { region: 'Речные земли', price: 50, emoji: '🐟', description: 'Сердце Речных земель.' },
-    'Пайк': { region: 'Железные острова', price: 120, emoji: '🐙', description: 'Оплот железнорождённых.' }
+    'Пепельная Гавань': { region: 'Королевское Сердце', price: 0, emoji: '🏰', description: 'Столица Семи Королевств.' },
+    'Северные Пределыоград': { region: 'Северные Пределы', price: 100, emoji: '❄️', description: 'Цитадель Северные Пределыа.' },
+    'Златокамень': { region: 'Западные Кряги', price: 80, emoji: '🦁', description: 'Богатейший город Пепельного Королевства.' },
+    'Зелёный Венец': { region: 'Зелёные Марки', price: 70, emoji: '🌹', description: 'Цветущий город на юге.' },
+    'Громовая Твердыня': { region: 'Штормовой Берег', price: 60, emoji: '🦌', description: 'Крепость Громовойов.' },
+    'Солнечная Цитадель': { region: 'Пепельные Пустоши', price: 90, emoji: '☀️', description: 'Столица Пепельные Пустошиа.' },
+    'Орлиная Корона': { region: 'Горная Корона', price: 110, emoji: '🦅', description: 'Неприступная крепость в горах.' },
+    'Риверран': { region: 'Речные Княжества', price: 50, emoji: '🐟', description: 'Сердце Речных земель.' },
+    'Пайк': { region: 'Железный Архипелаг', price: 120, emoji: '🐙', description: 'Оплот железнорождённых.' }
 };
