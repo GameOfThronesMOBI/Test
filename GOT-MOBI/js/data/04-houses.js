@@ -1,5 +1,5 @@
 // ============================================================
-// ВСЕ ДОМА ВЕСТЕРОСА (houses.js) — ФИНАЛЬНАЯ ВЕРСИЯ
+// ВСЕ ДОМА ПЕПЕЛЬНОГО КОРОЛЕВСТВА (houses.js) — ФИНАЛЬНАЯ ВЕРСИЯ
 // Все 100 домов. Все независимы на старте.
 // Только: id, name, sigil, region, type, castle, castleId, liege, motto, color
 // Цвета уникальные, по лору
@@ -10,12 +10,12 @@ var HOUSES = {
     // 1. СЕВЕР (The North) — 13 домов
     // ============================================================
     stark: {
-        id: 'stark', name: 'Старки', sigil: '🐺', region: 'north', type: 'independent',
-        castle: 'Винтерфелл', castleId: 'winterfell', liege: null,
+        id: 'stark', name: 'Дом Воронов', sigil: '🐺', region: 'north', type: 'independent',
+        castle: 'Северные Пределыоград', castleId: 'winterfell', liege: null,
         motto: 'Зима близко.', color: '#b0bec5'
     },
     bolton: {
-        id: 'bolton', name: 'Болтоны', sigil: '🩸', region: 'north', type: 'independent',
+        id: 'bolton', name: 'Дом Алых Клинков', sigil: '🩸', region: 'north', type: 'independent',
         castle: 'Дредфорт', castleId: 'dreadfort', liege: null,
         motto: 'Наша сталь остра.', color: '#e91e63'
     },
@@ -79,7 +79,7 @@ var HOUSES = {
     // 2. ЗАПАДНЫЕ ЗЕМЛИ (The Westerlands) — 17 домов
     // ============================================================
     lannister: {
-        id: 'lannister', name: 'Ланнистеры', sigil: '🦁', region: 'westlands', type: 'independent',
+        id: 'lannister', name: 'Дом Златовласов', sigil: '🦁', region: 'westlands', type: 'independent',
         castle: 'Утёс Кастерли', castleId: 'casterly_rock', liege: null,
         motto: 'Слышишь мой рёв?', color: '#dc143c'
     },
@@ -168,8 +168,8 @@ var HOUSES = {
     // 3. ПРОСТОР (The Reach) — 14 домов
     // ============================================================
     tyrell: {
-        id: 'tyrell', name: 'Тиреллы', sigil: '🌹', region: 'reach', type: 'independent',
-        castle: 'Хайгарден', castleId: 'highgarden', liege: null,
+        id: 'tyrell', name: 'Дом Зелёной Розы', sigil: '🌹', region: 'reach', type: 'independent',
+        castle: 'Зелёный Венец', castleId: 'highgarden', liege: null,
         motto: 'Вырастая, мы становимся сильнее.', color: '#4caf50'
     },
     hightower: {
@@ -306,8 +306,8 @@ var HOUSES = {
     // 5. ШТОРМОВЫЕ ЗЕМЛИ (The Stormlands) — 12 домов
     // ============================================================
     baratheon: {
-        id: 'baratheon', name: 'Баратеоны', sigil: '🦌', region: 'stormlands', type: 'independent',
-        castle: 'Штормовой Предел', castleId: 'storms_end', liege: null,
+        id: 'baratheon', name: 'Дом Громовых', sigil: '🦌', region: 'stormlands', type: 'independent',
+        castle: 'Громовая Твердыня', castleId: 'storms_end', liege: null,
         motto: 'Ярость и буря.', color: '#1e272e'
     },
     connington: {
@@ -356,8 +356,8 @@ var HOUSES = {
         motto: 'Крепче скалы', color: '#8d6e63'
     },
     buckler: {
-        id: 'buckler', name: 'Баклеры', sigil: '🛡️', region: 'stormlands', type: 'independent',
-        castle: 'Бронзовый Щит', castleId: 'buckler', liege: null,
+        id: 'buckler', name: 'Дом Каменного Щита', sigil: '🛡️', region: 'stormlands', type: 'independent',
+        castle: 'Каменный Щит', castleId: 'buckler', liege: null,
         motto: 'Щит и честь', color: '#cd7f32'
     },
     errol: {
@@ -370,8 +370,8 @@ var HOUSES = {
     // 6. ДОРН (Dorne) — 11 домов
     // ============================================================
     martell: {
-        id: 'martell', name: 'Мартеллы', sigil: '☀️', region: 'dorne', type: 'independent',
-        castle: 'Солнечное Копьё', castleId: 'sunspear', liege: null,
+        id: 'martell', name: 'Дом Солнечных', sigil: '☀️', region: 'dorne', type: 'independent',
+        castle: 'Солнечная Цитадель', castleId: 'sunspear', liege: null,
         motto: 'Непокорённые.', color: '#e65100'
     },
     dayne: {
@@ -429,8 +429,8 @@ var HOUSES = {
     // 7. ДОЛИНА (The Vale) — 10 домов
     // ============================================================
     arryn: {
-        id: 'arryn', name: 'Аррены', sigil: '🦅', region: 'vale', type: 'independent',
-        castle: 'Орлиное Гнездо', castleId: 'eyrie', liege: null,
+        id: 'arryn', name: 'Дом Небесных', sigil: '🦅', region: 'vale', type: 'independent',
+        castle: 'Орлиная Корона', castleId: 'eyrie', liege: null,
         motto: 'Высоко как честь.', color: '#90caf9'
     },
     royce: {
@@ -483,7 +483,7 @@ var HOUSES = {
     // 8. ЖЕЛЕЗНЫЕ ОСТРОВА (The Iron Islands) — 11 домов
     // ============================================================
     greyjoy: {
-        id: 'greyjoy', name: 'Грейджои', sigil: '🐙', region: 'iron_islands', type: 'independent',
+        id: 'greyjoy', name: 'Дом Железнородных', sigil: '🐙', region: 'iron_islands', type: 'independent',
         castle: 'Пайк', castleId: 'pyke', liege: null,
         motto: 'Мы не сеем.', color: '#111111'
     },
