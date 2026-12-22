@@ -67,7 +67,7 @@ function goToBuilding(building) {
     if (!exists) { setMessage('❌ Здание не найдено.'); return; }
     
     g.location.place = building;
-    g.location.location = 'Королевская Гавань';
+    g.location.location = 'Пепельная Гавань';
     
     if (building === 'Ворота') {
         g.outside = false;
@@ -486,7 +486,7 @@ function enterHome() {
     }
     
     g.location.place = 'Дом';
-    g.location.location = 'Королевская Гавань';
+    g.location.location = 'Пепельная Гавань';
     setMessage('🏠 Вы вошли в свой дом.');
     addLog('🏠 ' + currentUser + ' вошёл в дом');
     updateMenu();
@@ -1978,12 +1978,12 @@ function openPort() {
     if (!user) { setMessage('❌ Игрок не найден.'); return; }
     var g = user.game;
     
-    var currentCity = g.location.location || 'Королевская Гавань';
+    var currentCity = g.location.location || 'Пепельная Гавань';
     
     var msg = '⛵ ПОРТ КОРОЛЕВСКОЙ ГАВАНИ\n\n';
     msg += '📍 Текущий город: ' + currentCity + '\n\n';
     msg += '🚧 В разработке. Скоро здесь можно будет путешествовать.\n\n';
-    msg += 'ГОРОДА ВЕСТЕРОСА:\n';
+    msg += 'ГОРОДА ПЕПЕЛЬНОГО КОРОЛЕВСТВА:\n';
     
     for (var city in PORT_CITIES) {
         var data = PORT_CITIES[city];
@@ -2667,7 +2667,7 @@ function freeFromJail() {
     var g = user.game;
     
     var previousLocation = g.jail?.previousLocation || 'Таверна';
-    var previousLocationFull = g.jail?.previousLocationFull || 'Королевская Гавань';
+    var previousLocationFull = g.jail?.previousLocationFull || 'Пепельная Гавань';
     g.location.place = previousLocation;
     g.location.location = previousLocationFull;
     g.outside = false;
@@ -2805,4 +2805,4 @@ window.finishDiceGame = finishDiceGame;
 window.showMagistrateHousing = showMagistrateHousing;
 window.showMagistrateStalls = showMagistrateStalls;
 
-console.log('🏰 Королевская Гавань загружена!');
+console.log('🏰 Пепельная Гавань загружена!');
