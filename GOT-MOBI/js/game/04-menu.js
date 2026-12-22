@@ -12,9 +12,9 @@ function openMainMenu() {
     
     var html = '<div class="modal-section">';
     html += '<button class="btn" style="margin:4px 0;" onclick="openMyHouse()">🏰 Мой дом</button>';
-    html += '<button class="btn" style="margin:4px 0;" onclick="openHouses()">🏘️ Дома Вестероса</button>';
+    html += '<button class="btn" style="margin:4px 0;" onclick="openHouses()">🏘️ Дома Пепельного Королевства</button>';
     html += '<button class="btn" style="margin:4px 0;background:#3d2e20;border-color:#8a7a5a;" onclick="openCapitals()">🏙️ Столицы регионов</button>';
-    html += '<button class="btn" style="margin:4px 0;background:#2a1a12;border-color:#4a2a20;" onclick="showKingsLanding()">👑 Королевская Гавань — Железный Трон</button>';
+    html += '<button class="btn" style="margin:4px 0;background:#2a1a12;border-color:#4a2a20;" onclick="showKingsLanding()">👑 Пепельная Гавань — Железный Трон</button>';
     html += '<button class="btn btn-secondary" style="margin-top:10px;" onclick="closeMenu()">Закрыть</button>';
     html += '</div>';
     
@@ -36,25 +36,25 @@ var CAPITALS = {
         id: 'white_harbor',
         name: 'Белая Гавань',
         region: 'north',
-        regionName: '❄️ Север',
+        regionName: '❄️ Северные Пределы',
         emoji: '🏙️',
         controller: null,
-        description: 'Крупнейший порт Севера. Центр торговли с Эссосом.'
+        description: 'Крупнейший порт Северные Пределыа. Центр торговли с Эссосом.'
     },
     westlands: {
         id: 'lannisport',
         name: 'Ланниспорт',
         region: 'westlands',
-        regionName: '🦁 Западные земли',
+        regionName: '🦁 Западные Кряги',
         emoji: '🏙️',
         controller: null,
-        description: 'Третий по величине город Вестероса. Порт и золото.'
+        description: 'Третий по величине город Пепельного Королевства. Порт и золото.'
     },
     reach: {
         id: 'oldtown',
         name: 'Старомест',
         region: 'reach',
-        regionName: '🌹 Простор',
+        regionName: '🌹 Зелёные Марки',
         emoji: '🏙️',
         controller: null,
         description: 'Второй по величине город. Цитадель мейстеров и торговля.'
@@ -63,7 +63,7 @@ var CAPITALS = {
         id: 'maidenpool',
         name: 'Девичье озеро',
         region: 'riverlands',
-        regionName: '🐟 Речные земли',
+        regionName: '🐟 Речные Княжества',
         emoji: '🏙️',
         controller: null,
         description: 'Город на перекрёстке речных путей. Рынок и торговля.'
@@ -72,34 +72,34 @@ var CAPITALS = {
         id: 'weeping_town',
         name: 'Скорбящий Городок',
         region: 'stormlands',
-        regionName: '⛈️ Штормовые земли',
+        regionName: '⛈️ Штормовой Берег',
         emoji: '🏙️',
         controller: null,
-        description: 'Портовый город на Дорнийском море. Торговля с югом.'
+        description: 'Портовый город на Пепельные Пустошиийском море. Торговля с югом.'
     },
     dorne: {
         id: 'sandy_shore',
         name: 'Песчаный Берег',
         region: 'dorne',
-        regionName: '☀️ Дорн',
+        regionName: '☀️ Пепельные Пустоши',
         emoji: '🏙️',
         controller: null,
-        description: 'Портовый город на юге Дорна. Торговля с Эссосом.'
+        description: 'Портовый город на юге Пепельные Пустошиа. Торговля с Эссосом.'
     },
     vale: {
         id: 'gulltown',
         name: 'Чаячий город',
         region: 'vale',
-        regionName: '🦅 Долина',
+        regionName: '🦅 Горная Корона',
         emoji: '🏙️',
         controller: null,
-        description: 'Крупнейший порт Долины. Торговля с Севером и Эссосом.'
+        description: 'Крупнейший порт Долины. Торговля с Северные Пределыом и Эссосом.'
     },
     iron_islands: {
         id: 'lordsport',
         name: 'Лордпорт',
         region: 'iron_islands',
-        regionName: '🐙 Железные острова',
+        regionName: '🐙 Железный Архипелаг',
         emoji: '🏙️',
         controller: null,
         description: 'Крупнейший порт Железных островов на Пайке.'
@@ -108,10 +108,10 @@ var CAPITALS = {
 
 var KINGS_LANDING = {
     id: 'kings_landing',
-    name: 'Королевская Гавань',
+    name: 'Пепельная Гавань',
     emoji: '👑',
     controller: null,
-    description: 'Столица Семи Королевств. Железный Трон. Кто владеет Гаванью — тот правит Вестеросом.'
+    description: 'Столица Семи Королевств. Железный Трон. Кто владеет Гаванью — тот правит Пепельное Королевствоом.'
 };
 
 function openCapitals() {
@@ -195,7 +195,7 @@ function showKingsLanding() {
     } else {
         html += '<div style="text-align:center;margin-top:10px;">';
         html += '<span style="color:#7ac98a;font-size:16px;">⚔️ ТРОН СВОБОДЕН</span>';
-        html += '<br><span style="color:#7ac98a;font-size:13px;">Королевская Гавань ждёт своего завоевателя</span>';
+        html += '<br><span style="color:#7ac98a;font-size:13px;">Пепельная Гавань ждёт своего завоевателя</span>';
         html += '</div>';
     }
     
@@ -209,7 +209,7 @@ function showKingsLanding() {
 }
 
 // ============================================================
-// 3. ДОМА ВЕСТЕРОСА
+// 3. ДОМА ПЕПЕЛЬНОГО КОРОЛЕВСТВА
 // ============================================================
 
 function openHouses() {
@@ -220,7 +220,7 @@ function openHouses() {
     if (menuModal) menuModal.classList.add('hide');
     
     if (typeof HOUSES === 'undefined') {
-        var html = '<div class="modal-section"><h4>🏘️ ДОМА ВЕСТЕРОСА</h4>';
+        var html = '<div class="modal-section"><h4>🏘️ ДОМА ПЕПЕЛЬНОГО КОРОЛЕВСТВА</h4>';
         html += '<p style="color:#c96a5a;">❌ Данные о домах не загружены.</p>';
         html += '<button class="btn btn-secondary" onclick="closeHouses()">Закрыть</button>';
         html += '</div>';
@@ -255,7 +255,7 @@ function openHouses() {
     }
     var royalHouse = KINGS_LANDING.controller || null;
     
-    var html = '<div class="modal-section"><h4>🏘️ ДОМА ВЕСТЕРОСА</h4>';
+    var html = '<div class="modal-section"><h4>🏘️ ДОМА ПЕПЕЛЬНОГО КОРОЛЕВСТВА</h4>';
     html += '<p style="color:#6a5a48;font-size:12px;">Все дома стартуют независимыми. Захват столицы делает дом Великим, захват Королевской Гавани — Королём.</p>';
     html += '</div>';
     
@@ -301,7 +301,7 @@ function openHouses() {
     }
     
     html += '<button class="btn" style="margin-top:8px;background:#3d2e20;border-color:#8a7a5a;" onclick="openCapitals()">🏙️ Столицы регионов</button>';
-    html += '<button class="btn" style="margin-top:4px;background:#2a1a12;border-color:#4a2a20;" onclick="showKingsLanding()">👑 Королевская Гавань</button>';
+    html += '<button class="btn" style="margin-top:4px;background:#2a1a12;border-color:#4a2a20;" onclick="showKingsLanding()">👑 Пепельная Гавань</button>';
     html += '<button class="btn btn-secondary" onclick="closeHouses()" style="margin-top:10px;">Закрыть</button>';
     
     content.innerHTML = html;
@@ -333,14 +333,14 @@ function showHouseInfo(houseId) {
     var content = document.getElementById('modal-houses-content');
     
     var regionNames = {
-        'north': '❄️ Север',
-        'westlands': '🦁 Западные земли',
-        'reach': '🌹 Простор',
-        'riverlands': '🐟 Речные земли',
-        'stormlands': '⛈️ Штормовые земли',
-        'dorne': '☀️ Дорн',
-        'vale': '🦅 Долина',
-        'iron_islands': '🐙 Железные острова'
+        'north': '❄️ Северные Пределы',
+        'westlands': '🦁 Западные Кряги',
+        'reach': '🌹 Зелёные Марки',
+        'riverlands': '🐟 Речные Княжества',
+        'stormlands': '⛈️ Штормовой Берег',
+        'dorne': '☀️ Пепельные Пустоши',
+        'vale': '🦅 Горная Корона',
+        'iron_islands': '🐙 Железный Архипелаг'
     };
     
     var isRoyal = KINGS_LANDING.controller === house.id;
@@ -370,7 +370,7 @@ function showHouseInfo(houseId) {
     html += '<p style="color:#6a5a48;text-align:center;font-style:italic;font-size:14px;">' + (house.motto || '—') + '</p>';
     
     if (isRoyal) {
-        html += '<p style="color:#ffd700;text-align:center;font-size:16px;font-weight:bold;">👑 КОРОЛЬ ВЕСТЕРОСА</p>';
+        html += '<p style="color:#ffd700;text-align:center;font-size:16px;font-weight:bold;">👑 КОРОЛЬ ПЕПЕЛЬНОГО КОРОЛЕВСТВА</p>';
     } else if (isGreat) {
         html += '<p style="color:#e74c3c;text-align:center;font-size:16px;font-weight:bold;">🏰 ВЕЛИКИЙ ДОМ</p>';
         html += '<p style="color:#6a5a48;text-align:center;font-size:12px;">Контролирует столицу: ' + capitalName + '</p>';
