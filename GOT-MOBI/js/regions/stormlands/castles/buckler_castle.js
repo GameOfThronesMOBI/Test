@@ -57,7 +57,7 @@ function getTotalQualityResource(s, key) {
     return t;
 }
 function isBucklerMember() { return users[currentUser] && users[currentUser].game && users[currentUser].game.house === 'buckler'; }
-function checkBucklerAccess() { if (!isBucklerMember()) { setMessage('❌ Только для членов дома Баклеров.'); return false; } return true; }
+function checkBucklerAccess() { if (!isBucklerMember()) { setMessage('❌ Только для членов дома Каменнощитов.'); return false; } return true; }
 
 var CASTLE_BUILDINGS_STATUS = { forge: true, carpenter: false, tannery: false };
 
@@ -226,7 +226,7 @@ function openCastleStable() {
     }
     h += '</div>';
     
-    h += '<h4 style="color:#c9b694;margin-top:16px;">📦 БОЕВЫЕ ЛОШАДИ (-50% цены, для Баклеров)</h4>';
+    h += '<h4 style="color:#c9b694;margin-top:16px;">📦 БОЕВЫЕ ЛОШАДИ (-50% цены, для Каменнощитов)</h4>';
     var limits = getCastleHorseLimits(CASTLE_ID);
     var now = Date.now();
     
@@ -1062,7 +1062,7 @@ function closeCastleBarracks() { var m = document.getElementById('modal-barracks
 // ============================================================
 // ОСТАЛЬНЫЕ ЗДАНИЯ
 // ============================================================
-function openCastleDonjon() { if (!checkBucklerAccess()) return; setMessage('🗼 Вы в донжоне. Лорд Баклеров приветствует вас.'); }
+function openCastleDonjon() { if (!checkBucklerAccess()) return; setMessage('🗼 Вы в донжоне. Лорд Каменнощитов приветствует вас.'); }
 function openCastleTraining() { if (!checkBucklerAccess()) return; setMessage('🎯 Тренировочная площадка. Пока недоступна.'); }
 function openCastleMarket() { setMessage('🏪 Замковый рынок. Пока недоступен.'); }
 function openCastleDungeon() { if (!checkBucklerAccess()) return; setMessage('⛓️ Темница замка. Пока недоступна.'); }
@@ -1074,7 +1074,7 @@ function openCastleMap() {
     var g = users[currentUser].game;
     var modal = document.getElementById('modal-map');
     var content = document.getElementById('modal-map-content');
-    var h = '<div class="modal-section"><h4>🏰 Бронзовый Щит</h4></div><div class="modal-section">';
+    var h = '<div class="modal-section"><h4>🏰 Каменный Щит</h4></div><div class="modal-section">';
     CASTLE_BUILDINGS.forEach(function(b) {
         var isCurrent = b.id === g.location.place;
         h += '<div class="row"><span class="label">'+b.label+(isCurrent?' ⭐':'')+'</span>';
@@ -1088,7 +1088,7 @@ function goToCastleBuilding(building) {
     if (isBusy) { setMessage('⏳ Вы заняты.'); return; }
     if (building === g.location.place) { setMessage('📍 Вы уже здесь.'); return; }
     if (!CASTLE_BUILDINGS.some(function(b){return b.id===building})) { setMessage('❌ Здание не найдено.'); return; }
-    g.location.place = building; g.location.location = 'Бронзовый Щит';
+    g.location.place = building; g.location.location = 'Каменный Щит';
     document.getElementById('modal-map').classList.add('hide');
     updateMenu(); updateStory(); updateActions(); saveData();
 }
@@ -1100,7 +1100,7 @@ window.updateStory = function() {
     var g = users[currentUser].game;
     var place = g.location.place;
     if (!CASTLE_BUILDINGS.some(function(b){return b.id===place})) { if (typeof _castlePrevUpdateStory==='function') return _castlePrevUpdateStory(); return; }
-    document.getElementById('story-title').textContent = '🏰 Бронзовый Щит';
+    document.getElementById('story-title').textContent = '🏰 Каменный Щит';
     var texts = { castle_gate:'🚪 Ворота замка.', castle_donjon:'🗼 Донжон.', castle_barracks:'⚔️ Казармы.', castle_training:'🎯 Тренировочная площадка.', castle_workshop:'🛠️ Мастерская.', castle_forge:'⚒️ Кузница.', castle_granary:'🌾 Амбар.', castle_storage:'📦 Склад.', castle_armory:'🗡️ Оружейная.', castle_stable:'🐴 Конюшня.', castle_market:'🏪 Рынок.', castle_tavern:'🍺 Таверна.', castle_dungeon:'⛓️ Темница.' };
     document.getElementById('story-text').textContent = texts[place] || '';
     if (typeof updateActions==='function') updateActions();
@@ -1136,7 +1136,7 @@ window.updateActions = function() {
         var btn = document.createElement('button'); btn.className='btn-game'; btn.textContent=a.label;
         btn.onclick = function() {
             if (a.id==='castle_map') openCastleMap();
-            else if (a.id==='leave_buckler_castle') { g.location.place='bl_-1_0'; g.location.location='Владения Баклеров'; g.location.locationId='bl_-1_0'; g.location.parentZone=null; setMessage('🚪 Вы вышли из замка.'); updateMenu(); updateStory(); updateActions(); saveData(); }
+            else if (a.id==='leave_buckler_castle') { g.location.place='bl_-1_0'; g.location.location='Владения Каменнощитов'; g.location.locationId='bl_-1_0'; g.location.parentZone=null; setMessage('🚪 Вы вышли из замка.'); updateMenu(); updateStory(); updateActions(); saveData(); }
             else if (a.id==='castle_forge_craft') { if (!checkBucklerAccess()) return; if (typeof openCraftMenu==='function') openCraftMenu(); }
             else if (a.id==='stable_open') openCastleStable();
             else if (a.id==='workshop_open') openCastleWorkshop();
@@ -1156,8 +1156,8 @@ window.updateActions = function() {
 };
 window.enterBucklerCastle = function() {
     var g = users[currentUser].game;
-    g.location.place = 'castle_gate'; g.location.location = 'Бронзовый Щит'; g.location.parentZone = null;
-    setMessage('🏰 Вы вошли в замок Бронзовый Щит.');
+    g.location.place = 'castle_gate'; g.location.location = 'Каменный Щит'; g.location.parentZone = null;
+    setMessage('🏰 Вы вошли в замок Каменный Щит.');
     updateMenu(); updateStory(); updateActions(); saveData();
 };
 
@@ -1196,4 +1196,4 @@ window.recruitUnit = recruitUnit;
 window.recruitSiegeCrew = recruitSiegeCrew;
 
 processWorkshopQueue();
-console.log('🏰 Замок Бронзовый Щит загружен!');
+console.log('🏰 Замок Каменный Щит загружен!');
