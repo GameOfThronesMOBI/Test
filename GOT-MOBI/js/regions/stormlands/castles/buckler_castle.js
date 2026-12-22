@@ -1136,7 +1136,7 @@ window.updateActions = function() {
         var btn = document.createElement('button'); btn.className='btn-game'; btn.textContent=a.label;
         btn.onclick = function() {
             if (a.id==='castle_map') openCastleMap();
-            else if (a.id==='leave_buckler_castle') { g.location.place='bl_-1_0'; g.location.location='Владения Каменнощитов'; g.location.locationId='bl_-1_0'; g.location.parentZone=null; setMessage('🚪 Вы вышли из замка.'); updateMenu(); updateStory(); updateActions(); saveData(); }
+            else if (a.id==='leave_buckler_castle') { g.location.place='bl_-1_0'; g.location.location='Владения Каменного Щита'; g.location.locationId='bl_-1_0'; g.location.parentZone=null; setMessage('🚪 Вы вышли из замка.'); updateMenu(); updateStory(); updateActions(); saveData(); }
             else if (a.id==='castle_forge_craft') { if (!checkBucklerAccess()) return; if (typeof openCraftMenu==='function') openCraftMenu(); }
             else if (a.id==='stable_open') openCastleStable();
             else if (a.id==='workshop_open') openCastleWorkshop();
