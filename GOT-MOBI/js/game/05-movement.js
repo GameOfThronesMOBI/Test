@@ -409,7 +409,7 @@ window.openWorldMap = function() {
         }
     }
     
-    var html = '<div class="modal-section"><h4>🌍 МИР ВЕСТЕРОСА</h4>';
+    var html = '<div class="modal-section"><h4>🌍 МИР ПЕПЕЛЬНОГО КОРОЛЕВСТВА</h4>';
     
     // Легенда
     html += '<div style="background:#120e0b;border:1px solid #2a201a;border-radius:8px;padding:8px;margin-bottom:8px;">';
@@ -647,7 +647,7 @@ window.openWorldMap = function() {
                 break;
             }
         }
-        if (!areaOwner && a === 'Королевская Гавань') {
+        if (!areaOwner && a === 'Пепельная Гавань') {
             areaOwner = ' 👑 Корона';
         }
         html += '<span style="display:inline-block;margin:2px 6px;font-size:11px;color:#b8a890;">📍 ' + a + ' (' + (aa.maxX-aa.minX+1) + '×' + (aa.maxY-aa.minY+1) + ')' + areaOwner + '</span>';
