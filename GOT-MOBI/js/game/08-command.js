@@ -1355,6 +1355,38 @@ function findEnemyScoutsInZone(zoneId, myHouseId) {
     return scouts;
 }
 
+// Поиск вражеских войск в выбранной зоне.
+// Возвращает тот же формат {unit, house}, который использует окно информации о врагах.
+function findEnemiesInZone(zoneId, myHouseId) {
+    var enemies = [];
+    var garrisons = window._castleGarrisons || {};
+    var zone = window.WORLD_AREAS && window.WORLD_AREAS[zoneId];
+    var isCastle = zone && (zone.type === 'castle' || zone.type === 'castle_gate');
+
+    for (var hid in garrisons) {
+        if (!Object.prototype.hasOwnProperty.call(garrisons, hid)) continue;
+        if (hid === myHouseId) continue;
+        if (window.HOUSES && window.HOUSES[hid] && window.HOUSES[hid].liege === myHouseId) continue;
+
+        var garrison = garrisons[hid];
+        if (!garrison) continue;
+
+        ['infantry', 'cavalry', 'siege'].forEach(function(category) {
+            var troops = garrison[category];
+            if (!Array.isArray(troops)) return;
+
+            troops.forEach(function(unit) {
+                if (!unit || unit.isScout) return;
+                if (unit.location === zoneId || (isCastle && unit.location === 'castle')) {
+                    enemies.push({ unit: unit, house: hid });
+                }
+            });
+        });
+    }
+
+    return enemies;
+}
+
 // ============================================================
 // МОДАЛКА ВОЙСК (ИСПРАВЛЕНА ВЕРСТКА КОМАНДОРА + КОДИНАТЫ)
 // ============================================================
