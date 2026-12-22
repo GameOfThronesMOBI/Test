@@ -51,7 +51,7 @@ function handleRegister() {
             activeProfession: 'Охотник',
             lastProfessionChange: 0,
             inventory: [],
-            location: { region: 'Королевские земли', location: 'Королевская Гавань', place: 'Таверна', locationId: null, parentZone: null },
+            location: { region: 'Королевское Сердце', location: 'Пепельная Гавань', place: 'Таверна', locationId: null, parentZone: null },
             outside: false,
             death: null,
             lastReset: null,
@@ -157,7 +157,7 @@ function fixOldAccount(user) {
             professions: { 'Шахтёр': 1, 'Лесоруб': 1, 'Охотник': 1, 'Кузнец': 1 },
             professionXp: { 'Шахтёр': 0, 'Лесоруб': 0, 'Охотник': 0, 'Кузнец': 0 },
             activeProfession: 'Охотник', lastProfessionChange: 0, inventory: [],
-            location: { region: 'Королевские земли', location: 'Королевская Гавань', place: 'Таверна', locationId: null, parentZone: null },
+            location: { region: 'Королевское Сердце', location: 'Пепельная Гавань', place: 'Таверна', locationId: null, parentZone: null },
             outside: false, death: null, lastReset: null, lastActive: Date.now(), online: true,
             lastResourceUpdate: Date.now(), luck: 0, lastHeal: null, lastPrayer: null,
             blessing: { active: false, expires: 0 }, jail: null,
@@ -388,14 +388,14 @@ function gameAction(action) {
         g.location.place = 'kl_0_0';
         g.location.locationId = 'kl_0_0';
         g.location.parentZone = null;
-        g.location.location = 'Королевская Гавань';
+        g.location.location = 'Пепельная Гавань';
         g.outside = true;
         setMessage('🚪 Вы вышли из города на перекрёсток.');
         updateMenu(); updateStory(); updateActions(); saveData();
         return;
     }
     if (action === 'enter_city') {
-        g.location.place = 'Ворота'; g.location.location = 'Королевская Гавань'; g.outside = false;
+        g.location.place = 'Ворота'; g.location.location = 'Пепельная Гавань'; g.outside = false;
         g.location.parentZone = null;
         setMessage('🚪 Вы вошли в Королевскую Гавань.');
         updateMenu(); updateStory(); updateActions(); saveData();
@@ -495,10 +495,10 @@ function gameAction(action) {
     if (action === 'home_leave') {
         if (g.housing && g.housing.type) {
             g.location.place = HOUSING_TYPES[g.housing.type].district;
-            g.location.location = 'Королевская Гавань';
+            g.location.location = 'Пепельная Гавань';
         } else {
             g.location.place = 'Таверна';
-            g.location.location = 'Королевская Гавань';
+            g.location.location = 'Пепельная Гавань';
         }
         g.location.parentZone = null;
         updateMenu(); updateStory(); updateActions(); saveData();
@@ -537,7 +537,7 @@ function gameAction(action) {
     
     // ПОИСК
     if (action === 'search') {
-        var region = g.location.region || 'Королевские земли';
+        var region = g.location.region || 'Королевское Сердце';
         var place = g.location.place || 'Дорога';
         var luck = Math.min(25, g.luck || 0);
         var luckBonus = Math.floor(luck / 10);
