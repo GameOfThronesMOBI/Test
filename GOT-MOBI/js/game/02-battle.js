@@ -2,7 +2,7 @@ console.log('Тест 2');
 
 function getMobsForLocation(region, place) {
     var regionMap = {
-        'Королевские земли': 'crownlands',
+        'Королевское Сердце': 'crownlands',
         'Север': 'north',
         'Западные земли': 'westlands',
         'Простор': 'reach',
