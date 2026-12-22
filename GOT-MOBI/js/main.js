@@ -397,7 +397,7 @@ function gameAction(action) {
     if (action === 'enter_city') {
         g.location.place = 'Ворота'; g.location.location = 'Пепельная Гавань'; g.outside = false;
         g.location.parentZone = null;
-        setMessage('🚪 Вы вошли в Королевскую Гавань.');
+        setMessage('🚪 Вы вошли в Пепельную Гавань.');
         updateMenu(); updateStory(); updateActions(); saveData();
         return;
     }
